@@ -12,9 +12,14 @@ in their own GitHub repository. This is a fan project, not connected with Nexon,
 
 1. Pack it in the launcher: **Mods**, your mod, **Share...**
 2. Publish the `.csnzmod` file in a release of a public repository of your own.
-3. [Open a request](../../issues/new?template=submit.yml). It's checked automatically and then a person looks at it.
+3. [Paste its link here](../../issues/new?template=submit.yml) and choose some tags. It's checked automatically and then a person looks at it.
 
-For a new version, open another request with the same mod id. Read the [rules](RULES.md) first.
+For a new version, send the new link the same way. These are the [rules](RULES.md).
+
+## Find a mod by its tags
+
+The search box in the launcher's list finds tags too: write `zombie` or `maps`. Here, each request has its tags as
+[labels](../../labels): click one to see the mods that have it.
 
 ## Report a mod or ask for its removal
 
@@ -29,6 +34,6 @@ For a new version, open another request with the same mod id. Read the [rules](R
 
 ### For maintainers
 
-- Label a request `approved` to list it. Look at its report, credits, files and music before.
+- Label a request `approved` to list it. Look at its report, files and music before.
 - Label any issue that names a mod `remove` to take it off the list.
 - `blocked.json` has the accounts that can't list mods any more.

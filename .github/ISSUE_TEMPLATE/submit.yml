@@ -1,4 +1,4 @@
-name: List a mod
+name: Share a mod
 description: Put your mod on the list players see in the launcher, or send a new version of it.
 title: "Mod: "
 labels: [mod]
@@ -7,39 +7,23 @@ body:
     attributes:
       value: |
         1. Pack your mod in the launcher: **Mods**, your mod, **Share...**
-        2. Put the `.csnzmod` file in a **release** of a public repository of your own GitHub account.
-        3. Fill this in. For a new version use the same mod id.
+        2. Put the `.csnzmod` file in a **release** of a public repository of yours.
+        3. Paste its link here. That's all: the name, version and description are read from the mod.
 
-        [The guide](https://github.com/ItsYuriil/csnz-revived-mods/blob/main/GUIDE.md) explains each step. Read the [rules](https://github.com/ItsYuriil/csnz-revived-mods/blob/main/RULES.md) first: only things you made or may share.
-  - type: input
-    id: mod
-    attributes: { label: Mod id, description: "Letters, digits and dashes. It can't change later.", placeholder: my-first-map }
-    validations: { required: true }
-  - type: input
-    id: name
-    attributes: { label: Name }
-    validations: { required: true }
-  - type: input
-    id: version
-    attributes: { label: Version, placeholder: "1.0" }
-    validations: { required: true }
+        [The guide](https://github.com/ItsYuriil/csnz-revived-mods/blob/main/GUIDE.md) shows each step. [Rules](https://github.com/ItsYuriil/csnz-revived-mods/blob/main/RULES.md).
   - type: input
     id: link
     attributes: { label: File link, placeholder: "https://github.com/you/your-mod/releases/download/v1.0/your-mod.csnzmod" }
     validations: { required: true }
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Tags
+      description: "Optional. Choose as many as you like. Maps, Weapons, Music, Models, Sounds, Sprites and Textures are added by themselves."
+      multiple: true
+      options: [Zombie, Scenario, Deathmatch, Classic, Melee, Skins, Characters, Interface, Anime, Horror, Funny, Realistic, Holiday, Remake]
+    validations: { required: false }
   - type: textarea
     id: description
-    attributes: { label: Description, description: "Up to 400 characters, in English if you can." }
-    validations: { required: true }
-  - type: textarea
-    id: credits
-    attributes: { label: Credits, description: "Everything in the mod made by someone else: what it is, who made it, where it's from and the licence or permission you have." }
-    validations: { required: true }
-  - type: checkboxes
-    id: rights
-    attributes:
-      label: Rights
-      options:
-        - { label: "I made everything in this mod, or I have permission to share it, and the credits are complete.", required: true }
-        - { label: "It has no files taken from commercial games or music I have no right to share.", required: true }
-        - { label: "I'm responsible for my file and I'll take it down if its owner asks for it.", required: true }
+    attributes: { label: Description, description: "Optional. Empty: the one in the mod is used." }
+    validations: { required: false }

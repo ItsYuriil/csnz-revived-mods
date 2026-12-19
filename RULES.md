@@ -3,7 +3,7 @@
 1. **Only share what you made or may share.** A permission or a licence that allows it counts; "I found it online" or
    "credits to the author" alone doesn't.
 2. **Nothing taken from other commercial games, films or music** unless its owner allows it.
-3. **Credit everyone** whose work is in the mod, with where it's from and its licence.
+3. If other people's work is in the mod, naming them in its description is a kind thing to do. It isn't asked for.
 4. **No whole copies of the game**, nothing that gets around payments or protections, and no cheats.
 5. **Nothing harmful**: no programs, no hateful or sexual content, no personal data.
 6. **The file stays in your own account**, in a release. You're responsible for it.

@@ -21,7 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - run: |
-          python3 tools/catalogue.py check "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/report.md" || true
+          python3 tools/catalogue.py check "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/labels" || true
+          # (the mod's tags as labels: only names from the script's own list)
+          if [ -f "$RUNNER_TEMP/labels" ]; then
+            { read -r on; read -r off; } < "$RUNNER_TEMP/labels"
+            [ -z "$on" ] || gh issue edit "$ISSUE" --add-label "$on" || true
+            [ -z "$off" ] || gh issue edit "$ISSUE" --remove-label "$off" || true
+          fi
           gh issue edit "$ISSUE" --remove-label approved || true
           gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/report.md"
 

@@ -89,16 +89,15 @@ The list only has links, so the file stays in your own account. You need a [GitH
 
 ## 4. Ask for it to be listed
 
-Read the [rules](RULES.md), then [fill in the form](../../issues/new?template=submit.yml):
+[Fill in the form](../../issues/new?template=submit.yml). Only the link is needed (these are the [rules](RULES.md)):
 
-| Question | The example's answer |
+| Question | What to write |
 |---|---|
-| Mod id | `example-mod` (it can't change later) |
-| Name | Example mod |
-| Version | 1.0 (then 1.1) |
 | File link | the link from step 3 |
-| Description | what players read in the launcher |
-| Credits | everything in it that someone else made, with its licence or permission |
+| Tags | optional: choose the ones that fit, so players find your mod |
+| Description | optional: if it's empty, the one in your `mod.json` is used |
+
+The name and the version come from your `mod.json`. Tags like Maps, Weapons or Music are added by themselves.
 
 In a minute or two an answer says whether something has to be fixed. If so, edit your request and it's checked again. Then
 a person looks at it, and once it's approved, players see it in the launcher.
@@ -109,7 +108,7 @@ a person looks at it, and once it's approved, players see it in the launcher.
 
 1. Raise `version` in `mod.json` and pack it again.
 2. Make a **new release** in your repository, for example `v1.1`.
-3. Send the form again with the **same mod id** and the new link.
+3. Send the form again with the new link. Keep the same name for the mod or for its file, so the list knows it's the same one.
 
 Players who have the mod get the new version the next time they open the launcher.
 

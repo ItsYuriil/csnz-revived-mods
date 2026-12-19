@@ -1,6 +1,6 @@
 """The catalogue's tool. Standard library only; run from the repository's folder.
 
-  catalogue.py check  <event.json> <report.md>              look at a mod sent in an issue, write what it holds
+  catalogue.py check  <event.json> <report.md> [labels]     look at a mod sent in an issue, write what it holds and its labels
   catalogue.py add    <event.json> <report.md> <comments>   the issue was approved: list it, if it's still what was checked
   catalogue.py remove <event.json> <report.md>              take the mod an issue names off the list
   catalogue.py index                                        check every entry and write index.json again
@@ -14,6 +14,9 @@ ALLOWED = {".json", ".md", ".txt", ".bsp", ".nav", ".wad", ".mdl", ".spr", ".wav
 ROOTS = {"maps", "models", "sound", "sprites", "gfx", "overviews", "music"}
 MAX_FILE, MAX_OUT, MAX_FILES = 500 << 20, 2 << 30, 20000
 LINK = re.compile(r"https://github\.com/([A-Za-z0-9-]{1,39})/([A-Za-z0-9._-]{1,100})/releases/download/([A-Za-z0-9._+-]{1,100})/([A-Za-z0-9._+-]{1,150}\.(?:csnzmod|zip))")
+# what can be chosen under Tags in the form (.github/ISSUE_TEMPLATE/submit.yml), and the tags a mod's files give by themselves
+TAGS = ["Zombie", "Scenario", "Deathmatch", "Classic", "Melee", "Skins", "Characters", "Interface", "Anime", "Horror", "Funny", "Realistic", "Holiday", "Remake"]
+KINDS = ["Maps", "Weapons", "Music", "Models", "Sounds", "Sprites", "Textures"]
 MARK = re.compile(r"checked: ([0-9a-f]{64})")
 
 
@@ -47,6 +50,25 @@ def mod_id(text):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,39}", i):
         raise Refused("The mod's id has to be 2 to 40 letters, digits and dashes, for example `my-first-map`.")
     return i
+
+
+def new_id(name, by, link):
+    """The mod's id, when the request doesn't say one: the one its author's mod already has (the same file name in the same
+    repository, or the same name), or a new one made of its name."""
+    i = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40].strip("-")
+    if len(i) < 2:  # (a name in another alphabet)
+        i = re.sub(r"[^a-z0-9]+", "-", (link.group(2) + "-" + by).lower()).strip("-")[:40].strip("-")
+    for f in sorted(os.listdir("mods")):
+        e = load(os.path.join("mods", f)) if f.endswith(".json") else None
+        if e and e["author"].lower() == by.lower():
+            was = LINK.fullmatch(e["url"])
+            if was and (was.group(2).lower(), was.group(4).lower()) == (link.group(2).lower(), link.group(4).lower()):
+                return e["id"]
+    old = load(entry_file(i))
+    if old and old["author"].lower() != by.lower():
+        tail = "-" + re.sub(r"[^a-z0-9]+", "-", by.lower()).strip("-")[:20]
+        i = i[:40 - len(tail)].strip("-") + tail
+    return mod_id(i)
 
 
 def entry_file(i):
@@ -162,7 +184,7 @@ def inspect(f):
         t = clean(t, 21) if isinstance(t, str) else ""
         if 0 < len(t) <= 20 and t.lower() not in (x.lower() for x in tags) and len(tags) < 12:
             tags.append(t)
-    return holds, tags, names, left, songs
+    return about, holds, tags, names, left, songs
 
 
 def request(event):
@@ -172,25 +194,27 @@ def request(event):
     blocked = load("blocked.json", [])
     if by.lower() in (b.lower() for b in blocked):
         raise Refused("This account can't list mods here.")
-    i = mod_id(f.get("Mod id"))
-    old = load(entry_file(i))
-    if old and old["author"].lower() != by.lower():
-        raise Refused("There's already a mod with the id `%s`, by someone else. Choose another." % i)
     link = LINK.fullmatch(f.get("File link", "").strip())
     if not link:
         raise Refused("The file has to be in a release of your own GitHub repository: `https://github.com/you/your-mod/releases/download/v1.0/your-mod.csnzmod`")
     if link.group(1).lower() != by.lower():
         raise Refused("The file has to be in a repository of the account that sends it (`%s`)." % by)
-    rights = f.get("Rights", "")
-    if "[ ]" in rights or "[x]" not in rights.lower():
-        raise Refused("All the boxes under Rights have to be ticked.")
-    name, about, version = clean(f.get("Name"), 60), clean(f.get("Description"), 400), clean(f.get("Version"), 20)
-    if not name or not about or not version:
-        raise Refused("The mod needs a name, a version and a description.")
     file, size, sha = download(link.group(0))
     with file:
-        holds, tags, names, left, songs = inspect(file)
-    e = {"id": i, "name": name, "author": by, "version": version, "description": about, "credits": clean(f.get("Credits"), 1000),
+        about, holds, tags, names, left, songs = inspect(file)
+    # only the link is asked for: the rest comes from the mod (older requests say more, and that counts first)
+    said = lambda field, key, most: clean(f.get(field), most) or clean(about[key] if isinstance(about.get(key), str) else "", most)
+    name = said("Name", "name", 60) or clean(re.sub(r"[-_.]+", " ", os.path.splitext(link.group(4))[0]), 60) or "Mod"
+    version = said("Version", "version", 20) or clean(re.sub(r"^[vV](?=\d)", "", link.group(3)), 20)
+    i = mod_id(f["Mod id"]) if f.get("Mod id") else new_id(name, by, link)
+    old = load(entry_file(i))
+    if old and old["author"].lower() != by.lower():
+        raise Refused("There's already a mod with the id `%s`, by someone else. Choose another." % i)
+    chosen = {t.strip().lower() for t in f.get("Tags", "").split(",")}
+    own = [t for t in tags if t not in KINDS and t.lower() not in (x.lower() for x in TAGS)]
+    asked = chosen | {t.lower() for t in tags}
+    tags = ([t for t in KINDS if t in tags] + [t for t in TAGS if t.lower() in asked] + own)[:12]
+    e = {"id": i, "name": name, "author": by, "version": version, "description": said("Description", "description", 400),
          "url": link.group(0), "page": "https://github.com/%s/%s" % link.group(1, 2), "size": size, "sha256": sha, "holds": holds, "tags": tags,
          "issue": issue["number"], "updated": datetime.date.today().isoformat()}
     return e, old, names, left, songs
@@ -213,10 +237,18 @@ def report(event, e, old, names, left, songs):
     if left:
         out += ["", "**Not a mod's kind of file** (the launcher leaves them out):", "", block(left[:50])]
     if songs:
-        out += ["", "**Music**: is it theirs, or free to share?", "", block("%s: %s" % (n, s or "no artist or title in the file") for n, s in songs[:100])]
+        out += ["", "**Music**:", "", block("%s: %s" % (n, s or "no artist or title in the file") for n, s in songs[:100])]
     out += ["", "A maintainer who adds the label `approved` lists it. Editing the request or the file after this asks for a new check.", "",
             "checked: " + seal(event, e)]
     return "\n".join(out)
+
+
+def labels(event, tags):
+    """The issue's labels: the known tags to put on and those to take off, a line each. Never a word of the author's own."""
+    known = KINDS + TAGS
+    has = {l["name"] for l in event["issue"].get("labels", [])}
+    want = [t for t in known if t in tags]
+    return "%s\n%s\n" % (",".join(t for t in want if t not in has), ",".join(t for t in known if t in has and t not in want))
 
 
 def index():
@@ -252,6 +284,9 @@ def main(a):
         else:
             found = request(event)
             text = report(event, *found)
+            if a[0] == "check" and len(a) > 3:
+                with open(a[3], "w", encoding="utf-8", newline="\n") as f:
+                    f.write(labels(event, found[0]["tags"]))
             if a[0] == "add":
                 seals = [m for c in load(a[3]) if c["user"]["login"] == "github-actions[bot]" for m in MARK.findall(c["body"])]
                 if not seals or seals[-1] != seal(event, found[0]):
