@@ -1,5 +1,24 @@
 {
  "format": 1,
- "mods": [],
+ "mods": [
+  {
+   "id": "example-mod",
+   "name": "Example mod",
+   "author": "ItsYuriil",
+   "version": "1.0",
+   "description": "A small example: one song for the lobby. The guide in this list's repository explains how it was made.",
+   "url": "https://github.com/ItsYuriil/csnz-revived-mods/releases/download/example-v1.0/example-mod.csnzmod",
+   "page": "https://github.com/ItsYuriil/csnz-revived-mods",
+   "size": 708007,
+   "sha256": "6e5d662a6037b708fe0b1444b67c0ef79d4c187c8bd80037ae4f24ac7c264a0c",
+   "holds": {
+    "maps": 0,
+    "weapons": 0,
+    "songs": 1,
+    "files": 3
+   },
+   "updated": "2026-12-19"
+  }
+ ],
  "removed": []
 }
