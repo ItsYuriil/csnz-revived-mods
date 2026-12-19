@@ -1,18 +1,19 @@
 # How to make a mod and share it
 
-You need a version of Counter-Strike Nexon: Revived with **More > Mods...** in its launcher (newer than v1.1.84).
+You need a version of Counter-Strike Nexon: Revived with the **Mods** button in its launcher (newer than v1.1.84).
 
 The [`example`](example) folder is a whole mod: one song for the lobby. It was made and listed with the steps below, and
 you can [see its request](../../issues/1).
 
 ## 1. Make the mod
 
-In the launcher, **More > Mods... > New mod...** asks for a name and opens the new mod's folder. A mod is a folder with
+In the launcher, **Mods > New mod...** asks for a name and opens the new mod's folder. A mod is a folder with
 everything it needs inside, laid out like the game's own files:
 
 ```text
 My mod\
-  mod.json            its name, author, version and description
+  mod.json            its name, author, version, description and tags
+  icon.png            its picture in the launcher's list, a square one is best
   maps\               Counter-Strike 1.6 maps (.bsp), with their .nav, .txt and picture (.png or .jpg)
   music\Lobby\        MP3 songs for the lobby, one at random each time
   models\  sound\  sprites\  gfx\  overviews\
@@ -28,6 +29,13 @@ Put in only what your mod uses, and fill in `mod.json` with a text editor. This 
   "version": "1.0",
   "description": "A small example: one song for the lobby."
 }
+```
+
+**Edit details** in the mods window opens `mod.json`, and **Choose an icon...** makes the icon from any picture of yours. The
+launcher labels the mod by itself with what it adds (maps, weapons, music...). To add labels of your own, up to six:
+
+```json
+"tags": ["zombie", "night"]
 ```
 
 ### A song
@@ -49,7 +57,7 @@ called `de_mymap.png` next to the map is shown in the room window. To choose its
 ```
 
 `Mods\README.txt` in the game's folder lists the modes' numbers. Bots need a navigation mesh: **More > Navigation mesh
-editor...**, choose your map, **Generate**, **Save**. To make a map from nothing, see **Mods... > Map editor...**
+editor...**, choose your map, **Generate**, **Save**. To make a map from nothing, see **Mods > Map editor...**
 
 ### A weapon
 
@@ -58,12 +66,12 @@ Only melee weapons for now. Their models go in `models`, their sounds in `sound`
 
 ### Try it
 
-Turn the mod on in **More > Mods...** and press Play. Changes are taken each time you press Play. If something is missing
+Turn the mod on in the **Mods** window and press Play. Changes are taken each time you press Play. If something is missing
 in the game, the launcher's Activity tab says which files it left out and why.
 
 ## 2. Pack it
 
-**More > Mods... > Share...**, beside your mod, makes a `.csnzmod` file. Give the file a name with only letters, digits,
+**Mods**, your mod, **Share...** makes a `.csnzmod` file. Give the file a name with only letters, digits,
 dots and dashes, for example `my-mod.csnzmod`: the list doesn't take spaces in links.
 
 ## 3. Put the file on GitHub

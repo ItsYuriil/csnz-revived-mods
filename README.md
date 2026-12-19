@@ -1,6 +1,6 @@
 # Mods for Counter-Strike Nexon: Revived
 
-The list of mods players see in the launcher: **More > Mods... > Get more mods...**
+The list of mods players see in the launcher: **Mods > Get more mods**
 (in versions newer than v1.1.84).
 
 This repository holds no mods, only an [example](example) to start from. Each entry in [`mods/`](mods) is a description and a link to a file its author keeps
@@ -10,7 +10,7 @@ in their own GitHub repository. This is a fan project, not connected with Nexon,
 
 **[The guide](GUIDE.md)** explains every step, from an empty folder to the launcher's list. In short:
 
-1. Pack it in the launcher: **More > Mods... > Share...**
+1. Pack it in the launcher: **Mods**, your mod, **Share...**
 2. Publish the `.csnzmod` file in a release of a public repository of your own.
 3. [Open a request](../../issues/new?template=submit.yml). It's checked automatically and then a person looks at it.
 

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        1. Pack your mod in the launcher: **More > Mods... > Share...**
+        1. Pack your mod in the launcher: **Mods**, your mod, **Share...**
         2. Put the `.csnzmod` file in a **release** of a public repository of your own GitHub account.
         3. Fill this in. For a new version use the same mod id.
 

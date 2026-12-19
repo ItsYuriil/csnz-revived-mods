@@ -121,7 +121,7 @@ def inspect(f):
         raise Refused("The file has names that leave the mod's folder.")
     jsons = sorted((n for n in names if n.split("/")[-1].lower() == "mod.json"), key=lambda n: n.count("/"))
     if not jsons:
-        raise Refused("There's no `mod.json` in it. Pack the mod with the launcher: More > Mods... > Share...")
+        raise Refused("There's no `mod.json` in it. Pack the mod with the launcher: Mods > Share...")
     top = jsons[0][:-len("mod.json")]
     info = infos[names.index(jsons[0])]
     if info.file_size > 1 << 20:
@@ -133,7 +133,7 @@ def inspect(f):
     except Exception as e:
         raise Refused("Its `mod.json` can't be read (%s)." % clean(str(e), 100))
     holds = {"maps": 0, "weapons": len(about["weapons"]) if isinstance(about.get("weapons"), list) else 0, "songs": 0, "files": 0}
-    left, songs, inside = [], [], 0
+    left, songs, inside, kinds = [], [], 0, set()
     for i, n in zip(infos, names):
         rel = n[len(top):] if n.startswith(top) else n
         ext = os.path.splitext(n)[1].lower()
@@ -142,6 +142,7 @@ def inspect(f):
             continue
         holds["files"] += 1
         inside += rel.split("/")[0].lower() in ROOTS or ext in (".wad", ".bsp")
+        kinds.add({".mdl": "Models", ".spr": "Sprites", ".wad": "Textures"}.get(ext) or ("Sounds" if ext in (".wav", ".mp3") and rel.lower().startswith("sound/") else ""))
         if ext == ".bsp":
             holds["maps"] += 1
         if ext == ".mp3":
@@ -153,7 +154,15 @@ def inspect(f):
                 raise Refused("`%s` in it is damaged." % clean(n, 100).replace("`", ""))
     if not inside and not holds["weapons"]:
         raise Refused("It has no maps, models, sound, sprites, gfx or music folder and no weapons.")
-    return holds, names, left, songs
+    # its labels, as the launcher gives them: what it adds, then its author's own ("tags" in mod.json)
+    tags = [t for t, n in (("Maps", holds["maps"]), ("Weapons", holds["weapons"]), ("Music", holds["songs"])) if n]
+    tags += [t for t in ("Models", "Sounds", "Sprites", "Textures") if t in kinds]
+    own = about.get("tags")
+    for t in own if isinstance(own, list) else []:
+        t = clean(t, 21) if isinstance(t, str) else ""
+        if 0 < len(t) <= 20 and t.lower() not in (x.lower() for x in tags) and len(tags) < 12:
+            tags.append(t)
+    return holds, tags, names, left, songs
 
 
 def request(event):
@@ -180,9 +189,9 @@ def request(event):
         raise Refused("The mod needs a name, a version and a description.")
     file, size, sha = download(link.group(0))
     with file:
-        holds, names, left, songs = inspect(file)
+        holds, tags, names, left, songs = inspect(file)
     e = {"id": i, "name": name, "author": by, "version": version, "description": about, "credits": clean(f.get("Credits"), 1000),
-         "url": link.group(0), "page": "https://github.com/%s/%s" % link.group(1, 2), "size": size, "sha256": sha, "holds": holds,
+         "url": link.group(0), "page": "https://github.com/%s/%s" % link.group(1, 2), "size": size, "sha256": sha, "holds": holds, "tags": tags,
          "issue": issue["number"], "updated": datetime.date.today().isoformat()}
     return e, old, names, left, songs
 
@@ -199,7 +208,7 @@ def block(lines):
 def report(event, e, old, names, left, songs):
     out = ["**%s** of `%s`, ready for someone to look at." % ("New version" if old else "New mod", e["id"]), "",
            block(["%s %s, by %s" % (e["name"], e["version"], e["author"]), "%.1f MB, sha256 %s" % (e["size"] / 1048576, e["sha256"]),
-                  ", ".join("%s: %d" % kv for kv in e["holds"].items())]), "",
+                  ", ".join("%s: %d" % kv for kv in e["holds"].items()), "tags: " + ", ".join(e["tags"])]), "",
            "<details><summary>Files</summary>", "", block(names[:400] + (["... and %d more" % (len(names) - 400)] if len(names) > 400 else [])), "", "</details>"]
     if left:
         out += ["", "**Not a mod's kind of file** (the launcher leaves them out):", "", block(left[:50])]
@@ -219,7 +228,7 @@ def index():
         link = LINK.fullmatch(e["url"])
         assert mod_id(e["id"]) + ".json" == f, f + ": its id isn't its file's name"
         assert link and re.fullmatch("[0-9a-f]{64}", e["sha256"]) and 0 < e["size"] <= MAX_FILE, f + ": a wrong link, sha256 or size"
-        mods.append({k: e[k] for k in ("id", "name", "author", "version", "description", "url", "page", "size", "sha256", "holds", "updated")})
+        mods.append({k: e[k] for k in ("id", "name", "author", "version", "description", "url", "page", "size", "sha256", "holds", "tags", "updated") if k in e})
     mods.sort(key=lambda m: (m["updated"], m["id"]), reverse=True)
     save("index.json", {"format": 1, "mods": mods, "removed": sorted(set(load("removed.json", [])) - {m["id"] for m in mods})})
     return len(mods)
@@ -252,7 +261,7 @@ def main(a):
                     save(entry_file(e["id"]), e)
                     save("removed.json", sorted(set(load("removed.json", [])) - {e["id"]}))
                     index()
-                    text = "`%s` %s is on the list. Players see it in the launcher within minutes: More > Mods... > Get more mods..." % (e["id"], e["version"].replace("`", ""))
+                    text = "`%s` %s is on the list. Players see it in the launcher within minutes: Mods > Get more mods" % (e["id"], e["version"].replace("`", ""))
     except Refused as r:
         code, text = 1, "**Not possible yet.** %s\n\nEdit the request above and it's checked again." % r
     with open(a[2], "w", encoding="utf-8", newline="\n") as f:
