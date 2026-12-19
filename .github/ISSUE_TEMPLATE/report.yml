@@ -1,0 +1,22 @@
+name: Report a mod
+description: It uses your work without permission, it breaks the rules, or you made it and want it off the list.
+title: "Report: "
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: "Reports are public. Don't write private details here."
+  - type: input
+    id: mod
+    attributes: { label: Mod id, description: "The one in the launcher's list." }
+    validations: { required: true }
+  - type: dropdown
+    id: why
+    attributes:
+      label: Reason
+      options: [It uses my work without permission, It uses someone else's work without permission, It's harmful or broken, "I'm its author and want it off the list", Something else]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: Details, description: "For a copyright report: what the work is, where the original can be seen, and which files of the mod use it." }
+    validations: { required: true }

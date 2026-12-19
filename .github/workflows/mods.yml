@@ -1,0 +1,77 @@
+# A request to list a mod is checked when it's opened or edited. The label "approved" lists it, "remove" on any issue that
+# names a mod takes it off. Only people with access to the repository can add labels.
+# Nothing from an issue goes into a command: the script reads it from the event's file.
+name: Mods
+on:
+  issues:
+    types: [opened, edited, labeled]
+  push:
+    branches: [main]
+    paths: ["mods/**", "removed.json", "tools/**"]
+permissions: {}
+jobs:
+  check:
+    if: github.event_name == 'issues' && github.event.action != 'labeled' && contains(github.event.issue.labels.*.name, 'mod')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: { group: "check-${{ github.event.issue.number }}", cancel-in-progress: true }
+    permissions: { contents: read, issues: write }
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", ISSUE: "${{ github.event.issue.number }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: |
+          python3 tools/catalogue.py check "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/report.md" || true
+          gh issue edit "$ISSUE" --remove-label approved || true
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/report.md"
+
+  list:
+    if: github.event_name == 'issues' && github.event.action == 'labeled' && (github.event.label.name == 'approved' || github.event.label.name == 'remove')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, issues: write }
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", ISSUE: "${{ github.event.issue.number }}", LABEL: "${{ github.event.label.name }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          act=remove
+          echo '[]' > "$RUNNER_TEMP/comments.json"
+          if [ "$LABEL" = approved ]; then
+            act=add
+            gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" --jq '.[] | {user: {login: .user.login}, body}' | jq -s . > "$RUNNER_TEMP/comments.json"
+          fi
+          # (two approved at once: the second finds the list changed, and does it again on top of it)
+          for try in 1 2 3 4 5; do
+            rc=0
+            python3 tools/catalogue.py $act "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/comments.json" || rc=$?
+            [ $rc = 0 ] || break
+            git add mods removed.json index.json
+            git diff --cached --quiet && break
+            git commit -q -m "$LABEL: issue #$ISSUE"
+            git push && break
+            [ $try = 5 ] && exit 1
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/report.md"
+          if [ $rc = 0 ]; then gh issue close "$ISSUE"; else gh issue edit "$ISSUE" --remove-label "$LABEL"; fi
+
+  index:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          python3 tools/catalogue.py index
+          git add index.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Index"
+          git push

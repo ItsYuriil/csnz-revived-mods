@@ -1,0 +1,112 @@
+# How to make a mod and share it
+
+You need a version of Counter-Strike Nexon: Revived with **More > Mods...** in its launcher (newer than v1.1.84).
+
+The [`example`](example) folder is a whole mod: one song for the lobby. It was made and listed with the steps below, and
+you can [see its request](../../issues/1).
+
+## 1. Make the mod
+
+In the launcher, **More > Mods... > New mod...** asks for a name and opens the new mod's folder. A mod is a folder with
+everything it needs inside, laid out like the game's own files:
+
+```text
+My mod\
+  mod.json            its name, author, version and description
+  maps\               Counter-Strike 1.6 maps (.bsp), with their .nav, .txt and picture (.png or .jpg)
+  music\Lobby\        MP3 songs for the lobby, one at random each time
+  models\  sound\  sprites\  gfx\  overviews\
+  *.wad               the textures your maps use
+```
+
+Put in only what your mod uses, and fill in `mod.json` with a text editor. This is the example's:
+
+```json
+{
+  "name": "Example mod",
+  "author": "ItsYuri",
+  "version": "1.0",
+  "description": "A small example: one song for the lobby."
+}
+```
+
+### A song
+
+Put an `.mp3` in `music\Lobby`. That's all the example does. To replace one of the game's tracks instead, name your file
+like that track (the `.mp3` files in the game's `Bin` folder) and put it in `music`, for example
+`music\Zombi_Ambience.mp3`.
+
+### A map
+
+Put `de_mymap.bsp` in `maps`, and its `.wad` files in the mod's folder if it uses any the game doesn't have. A picture
+called `de_mymap.png` next to the map is shown in the room window. To choose its title, players and modes, add this to
+`mod.json`:
+
+```json
+"maps": {
+  "de_mymap": { "name": "My Map", "description": "A short text.", "players": 20, "modes": [0, 1, 2, 3] }
+}
+```
+
+`Mods\README.txt` in the game's folder lists the modes' numbers. Bots need a navigation mesh: **More > Navigation mesh
+editor...**, choose your map, **Generate**, **Save**. To make a map from nothing, see **Mods... > Map editor...**
+
+### A weapon
+
+Only melee weapons for now. Their models go in `models`, their sounds in `sound`, and the weapon itself in `mod.json`:
+[the format is here](https://github.com/ElSerbe/Counter-Strike-Nexon-Revived/blob/main/mod/tools/botassist/mods/README.md).
+
+### Try it
+
+Turn the mod on in **More > Mods...** and press Play. Changes are taken each time you press Play. If something is missing
+in the game, the launcher's Activity tab says which files it left out and why.
+
+## 2. Pack it
+
+**More > Mods... > Share...**, beside your mod, makes a `.csnzmod` file. Give the file a name with only letters, digits,
+dots and dashes, for example `my-mod.csnzmod`: the list doesn't take spaces in links.
+
+## 3. Put the file on GitHub
+
+The list only has links, so the file stays in your own account. You need a [GitHub account](https://github.com/signup)
+(it's free).
+
+1. Make a [new repository](https://github.com/new). Any name works, for example `my-mod`. It has to be **Public**.
+   Tick **Add a README file**, because a repository with nothing in it can't have releases.
+2. On the repository's page, click **Releases**, then **Create a new release**.
+3. In **Choose a tag**, write `v1.0` and choose **Create new tag**.
+4. Drag your `.csnzmod` file to the box for files, and wait until it has finished uploading.
+5. Click **Publish release**.
+6. In the release, right-click your file and copy its link. It looks like this:
+   `https://github.com/you/my-mod/releases/download/v1.0/my-mod.csnzmod`
+
+## 4. Ask for it to be listed
+
+Read the [rules](RULES.md), then [fill in the form](../../issues/new?template=submit.yml):
+
+| Question | The example's answer |
+|---|---|
+| Mod id | `example-mod` (it can't change later) |
+| Name | Example mod |
+| Version | 1.0 |
+| File link | the link from step 3 |
+| Description | what players read in the launcher |
+| Credits | everything in it that someone else made, with its licence or permission |
+
+In a minute or two an answer says whether something has to be fixed. If so, edit your request and it's checked again. Then
+a person looks at it, and once it's approved, players see it in the launcher.
+
+**Don't replace the file afterwards.** The launcher only installs the exact file that was checked.
+
+## A new version
+
+1. Raise `version` in `mod.json` and pack it again.
+2. Make a **new release** in your repository, for example `v1.1`.
+3. Send the form again with the **same mod id** and the new link.
+
+Players who have the mod get the new version the next time they open the launcher.
+
+## Take it off the list
+
+[Report it](../../issues/new?template=report.yml) with your own account and choose "I'm its author and want it off the
+list".
