@@ -58,10 +58,17 @@ called `de_mymap.png` next to the map is shown in the room window. To choose its
 `Mods\README.txt` in the game's folder lists the modes' numbers. Bots need a navigation mesh: **More > Navigation mesh
 editor...**, choose your map, **Generate**, **Save**. To make a map from nothing, see **Mods > Map editor...**
 
-### A weapon
+### A weapon, a character, an accessory or a pet
 
-Only melee weapons for now. Their models go in `models`, their sounds in `sound`, and the weapon itself in `mod.json`:
-[the format is here](https://github.com/ElSerbe/Counter-Strike-Nexon-Revived/blob/main/mod/tools/botassist/mods/README.md).
+Guns, rocket launchers, lasers, flamethrowers, grenades, knives, player models, hats, wings, pets: models go in `models`,
+sounds in `sound`, and what each one does in `mod.json`.
+[Every setting, with examples, is here](https://github.com/ElSerbe/Counter-Strike-Nexon-Revived/blob/main/mod/tools/botassist/mods/README.md).
+
+- The mod **Examples**, in your **Mods** window, has one of each to try and to copy from.
+- If you have a weapon or a player model made for Counter-Strike 1.6, drop its `.zip` or folder on the **Mods** window, and
+  the launcher makes the mod. If it isn't yours, ask its author before you share it.
+
+In a match, write `/mods` in the chat to choose what you use.
 
 ### Try it
 
