@@ -1,6 +1,8 @@
 {
   "name": "Example mod",
   "author": "ItsYuri",
-  "version": "1.0",
-  "description": "A small example: one song for the lobby."
+  "version": "1.1",
+  "description": "A small example: one song for the lobby, and an icon.",
+  "created": "2026-12-19",
+  "tags": ["example"]
 }

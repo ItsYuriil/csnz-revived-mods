@@ -2,8 +2,8 @@
 
 You need a version of Counter-Strike Nexon: Revived with the **Mods** button in its launcher (newer than v1.1.84).
 
-The [`example`](example) folder is a whole mod: one song for the lobby. It was made and listed with the steps below, and
-you can [see its request](../../issues/1).
+The [`example`](example) folder is a whole mod: one song for the lobby, and its icon. It was made and listed with the steps below, and
+you can see [its first request](../../issues/1) and [the one for its new version](../../issues/2).
 
 ## 1. Make the mod
 
@@ -26,21 +26,20 @@ Put in only what your mod uses, and fill in `mod.json` with a text editor. This 
 {
   "name": "Example mod",
   "author": "ItsYuri",
-  "version": "1.0",
-  "description": "A small example: one song for the lobby."
+  "version": "1.1",
+  "description": "A small example: one song for the lobby, and an icon.",
+  "created": "2026-12-19",
+  "tags": ["example"]
 }
 ```
 
 **Edit details** in the mods window opens `mod.json`, and **Choose an icon...** makes the icon from any picture of yours. The
-launcher labels the mod by itself with what it adds (maps, weapons, music...). To add labels of your own, up to six:
-
-```json
-"tags": ["zombie", "night"]
-```
+launcher labels the mod by itself with what it adds (maps, weapons, music...). `tags` adds labels of your own, up to six, for
+example `["zombie", "night"]`.
 
 ### A song
 
-Put an `.mp3` in `music\Lobby`. That's all the example does. To replace one of the game's tracks instead, name your file
+Put an `.mp3` in `music\Lobby`, like the example does. To replace one of the game's tracks instead, name your file
 like that track (the `.mp3` files in the game's `Bin` folder) and put it in `music`, for example
 `music\Zombi_Ambience.mp3`.
 
@@ -96,7 +95,7 @@ Read the [rules](RULES.md), then [fill in the form](../../issues/new?template=su
 |---|---|
 | Mod id | `example-mod` (it can't change later) |
 | Name | Example mod |
-| Version | 1.0 |
+| Version | 1.0 (then 1.1) |
 | File link | the link from step 3 |
 | Description | what players read in the launcher |
 | Credits | everything in it that someone else made, with its licence or permission |
