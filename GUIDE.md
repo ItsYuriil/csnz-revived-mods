@@ -68,7 +68,7 @@ sounds in `sound`, and what each one does in `mod.json`.
 - If you have a weapon or a player model made for Counter-Strike 1.6, drop its `.zip` or folder on the **Mods** window, and
   the launcher makes the mod. If it isn't yours, ask its author before you share it.
 
-In a match, write `/mods` in the chat to choose what you use.
+They are in your inventory, like the game's own: put them on there, or buy the weapons in a match. `/mods` in the chat has them all too. An `"icon"` (a .png of the mod, 235 x 81) gives each its own picture.
 
 ### Try it
 
