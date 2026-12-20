@@ -56,7 +56,9 @@ called `de_mymap.png` next to the map is shown in the room window. To choose its
 ```
 
 `Mods\README.txt` in the game's folder lists the modes' numbers. Bots need a navigation mesh: **More > Navigation mesh
-editor...**, choose your map, **Generate**, **Save**. To make a map from nothing, see **Mods > Map editor...**
+editor...**, choose your map, **Generate**, **Save**. To make a map from nothing, use the launcher's
+**Map Editor** button: [the mapping guide](https://github.com/ElSerbe/Counter-Strike-Nexon-Revived/blob/main/mod/tools/hammer/MAPPING.md)
+explains every step.
 
 ### A weapon, a character, an accessory or a pet
 
