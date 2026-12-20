@@ -2,6 +2,34 @@
  "format": 1,
  "mods": [
   {
+   "id": "prison-of-the-dead",
+   "name": "Five Reborn: Prison of the Dead",
+   "author": "nooobsdzada123",
+   "version": "1.0",
+   "description": "A prison island at night for the zombie modes. Map remake by nooobsdzada123, licensed CC BY-NC-ND 4.0 (creativecommons.org/licenses/by-nc-nd/4.0). The map is the author's original, unmodified. Packed for this game by ItsYuriil, who added a separate navigation mesh for the bots.",
+   "url": "https://github.com/ItsYuriil/csnz-revived-mods/releases/download/prison-of-the-dead-v1.0/prison-of-the-dead.csnzmod",
+   "page": "https://github.com/ItsYuriil/csnz-revived-mods",
+   "size": 15655467,
+   "sha256": "9d56c298054ae0ea5a2fa5eb7bdf0d573b922c6729dfa4a09bcd9303344e2248",
+   "holds": {
+    "maps": 1,
+    "weapons": 0,
+    "songs": 0,
+    "files": 71
+   },
+   "tags": [
+    "Maps",
+    "Models",
+    "Sounds",
+    "Sprites",
+    "Textures",
+    "Zombie",
+    "Horror",
+    "Remake"
+   ],
+   "updated": "2026-12-20"
+  },
+  {
    "id": "example-mod",
    "name": "Example mod",
    "author": "ItsYuriil",

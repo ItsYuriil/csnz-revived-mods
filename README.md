@@ -3,8 +3,8 @@
 The list of mods players see in the launcher: **Mods > Get more mods**
 (in versions newer than v1.1.84).
 
-This repository holds no mods, only an [example](example) to start from. Each entry in [`mods/`](mods) is a description and a link to a file its author keeps
-in their own GitHub repository. This is a fan project, not connected with Nexon, Valve or any mod's author.
+Each entry in [`mods/`](mods) is a description and a link to a file, which players keep in their own GitHub repositories.
+This one only has an [example](example) to start from and, in its [releases](../../releases), maps whose licence allows sharing them. This is a fan project, not connected with Nexon, Valve or any mod's author.
 
 ## Put your mod here
 
