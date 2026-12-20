@@ -80,7 +80,11 @@ Guns, rocket launchers, lasers, flamethrowers, grenades, knives, player models, 
 sounds in `sound`, and what each one does in `mod.json`.
 [Every setting, with examples, is here](https://github.com/ElSerbe/Counter-Strike-Nexon-Revived/blob/main/mod/tools/botassist/mods/README.md).
 
-- The mod **Examples**, in your **Mods** window, has one of each to try and to copy from.
+- The mod **Examples** has one of each to try and to copy from, with a comment on each. It's in your **Mods** window, or in
+  **Get more mods**. [Its `mod.json` can be read here too](example-weapons/mod.json).
+- `"startsOff": true` in a `mod.json` makes the launcher install the mod turned off (in versions newer than v1.1.87).
+- To balance a weapon for the zombie modes there are two optional settings: `zombieDamage`, its damage to zombies, and
+  `balancedDamage`, the same in rooms with the weapon balance on.
 - If you have a weapon or a player model made for Counter-Strike 1.6, drop its `.zip` or folder on the **Mods** window, and
   the launcher makes the mod: as new weapons next to the game's, or in place of them, as you choose. If it isn't yours,
   ask its author before you share it.

@@ -22,7 +22,9 @@ For a new version, send the new link the same way. These are the [rules](RULES.m
 - [**Five Reborn: Prison of the Dead**](../../releases/tag/prison-of-the-dead-v1.0): a **Counter-Strike 1.6 map brought to this
   game**, with its models, sounds, sprites and textures, its picture, and a navigation mesh for the bots. Install it from the
   launcher's list and open its folder to see how it's laid out. [How to bring a map from 1.6](GUIDE.md#a-map-from-counter-strike-16).
-- **Examples**, already in your **Mods** window: a weapon of each kind, a character, accessories and a pet.
+- [**Examples**](example-weapons/mod.json): a laser, a rocket launcher, a flamethrower, a rifle with a grenade launcher, special
+  grenades, a character, accessories and a pet, in one commented `mod.json`. It comes turned off: turn it on in your **Mods**
+  window to try them.
 
 ## Find a mod by its tags
 

@@ -30,6 +30,28 @@
    "updated": "2026-12-20"
   },
   {
+   "id": "examples",
+   "name": "Examples",
+   "author": "ItsYuriil",
+   "version": "1.1",
+   "description": "Weapons, a character, accessories and a pet made only with files the game already has, to see how they're made: a laser, a rocket launcher, a flamethrower, a rifle with a grenade launcher, special grenades... Its mod.json explains each one. Turn it on in your Mods window to try it.",
+   "url": "https://github.com/ItsYuriil/csnz-revived-mods/releases/download/examples-v1.1/examples.csnzmod",
+   "page": "https://github.com/ItsYuriil/csnz-revived-mods",
+   "size": 2614,
+   "sha256": "50cee25b8c81229abc933daef4e73fa62fc3e63b155a822f966d204ce7d82c61",
+   "holds": {
+    "maps": 0,
+    "weapons": 9,
+    "songs": 0,
+    "files": 1
+   },
+   "tags": [
+    "Weapons",
+    "example"
+   ],
+   "updated": "2026-12-20"
+  },
+  {
    "id": "example-mod",
    "name": "Example mod",
    "author": "ItsYuriil",
