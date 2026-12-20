@@ -4,7 +4,7 @@ The list of mods players see in the launcher: **Mods > Get more mods**
 (in versions newer than v1.1.84).
 
 Each entry in [`mods/`](mods) is a description and a link to a file, which players keep in their own GitHub repositories.
-This one only has an [example](example) to start from and, in its [releases](../../releases), maps whose licence allows sharing them. This is a fan project, not connected with Nexon, Valve or any mod's author.
+This one only has examples and, in its [releases](../../releases), maps whose licence allows sharing them. This is a fan project, not connected with Nexon, Valve or any mod's author.
 
 ## Put your mod here
 
@@ -15,6 +15,14 @@ This one only has an [example](example) to start from and, in its [releases](../
 3. [Paste its link here](../../issues/new?template=submit.yml) and choose some tags. It's checked automatically and then a person looks at it.
 
 For a new version, send the new link the same way. These are the [rules](RULES.md).
+
+## Examples to start from
+
+- [**Example mod**](example): the smallest one, a song for the lobby and its icon, with all its files here.
+- [**Five Reborn: Prison of the Dead**](../../releases/tag/prison-of-the-dead-v1.0): a **Counter-Strike 1.6 map brought to this
+  game**, with its models, sounds, sprites and textures, its picture, and a navigation mesh for the bots. Install it from the
+  launcher's list and open its folder to see how it's laid out. [How to bring a map from 1.6](GUIDE.md#a-map-from-counter-strike-16).
+- **Examples**, already in your **Mods** window: a weapon of each kind, a character, accessories and a pet.
 
 ## Find a mod by its tags
 

@@ -60,6 +60,20 @@ editor...**, choose your map, **Generate**, **Save**. To make a map from nothing
 **Map Editor** button: [the mapping guide](https://github.com/ElSerbe/Counter-Strike-Nexon-Revived/blob/main/mod/tools/hammer/MAPPING.md)
 explains every step.
 
+### A map from Counter-Strike 1.6
+
+Most 1.6 maps work as they are. [Five Reborn: Prison of the Dead](../../releases/tag/prison-of-the-dead-v1.0) is one, to
+copy from:
+
+1. Check its licence, or ask its author. "No derivatives" means that the `.bsp` has to stay as the author made it.
+2. Drop the map's folder on the **Mods** window, with everything that came with it (`maps`, `models`, `sound`, `sprites`, `gfx`,
+   the `.wad` files). If it's a `.rar` or a `.7z`, extract it first.
+   In v1.1.87 and older, press **New mod...** and copy those folders into it yourself.
+3. In **Map Editor**, press **Check the maps**: it says which files the map asks for that are missing, and whether it's wider than the game takes.
+4. Add a picture, `maps\the_map.png`, and its title, players and modes in `mod.json`, as above.
+5. Make the bots' navigation mesh. Without one, bots can't find their way.
+6. Play it once with bots before you share it, and name the map's author and its licence in the `description`.
+
 ### A weapon, a character, an accessory or a pet
 
 Guns, rocket launchers, lasers, flamethrowers, grenades, knives, player models, hats, wings, pets: models go in `models`,
