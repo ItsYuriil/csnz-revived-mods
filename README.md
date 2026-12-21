@@ -3,26 +3,30 @@
 The list of mods players see in the launcher: **Mods > Get more mods**
 (in versions newer than v1.1.84).
 
-Each entry in [`mods/`](mods) is a description and a link to a file, which players keep in their own GitHub repositories.
-This one only has examples and, in its [releases](../../releases), maps whose licence allows sharing them. This is a fan project, not connected with Nexon, Valve or any mod's author.
+The list has the mods of [our space on GameBanana](https://gamebanana.com/games/26744) and the ones in [`mods/`](mods): examples, maps
+whose licence allows sharing them, and links to files in other players' own repositories. This is a fan project, not connected with
+Nexon, Valve or any mod's author.
 
 ## Put your mod here
 
-**[The guide](GUIDE.md)** explains every step, from an empty folder to the launcher's list. In short:
+**[The guide](GUIDE.md)** explains every step, from an empty folder to the launcher's list. In short: pack it in the launcher
+(**Mods**, your mod, **Share...**), rename the file to `.zip` and [publish it on GameBanana](https://gamebanana.com/mods/add?gameid=26744).
 
-1. Pack it in the launcher: **Mods**, your mod, **Share...**
-2. Publish the `.csnzmod` file in a release of a public repository of your own.
-3. [Paste its link here](../../issues/new?template=submit.yml) and choose some tags. It's checked automatically and then a person looks at it.
+Step-by-step tutorials, with pictures:
 
-For a new version, send the new link the same way. These are the [rules](RULES.md).
+- [Your First Mod, from Folder to GameBanana](https://gamebanana.com/tuts/20623)
+- [Make Your Own Weapon with mod.json](https://gamebanana.com/tuts/20624)
+- [Characters, Accessories and Pets](https://gamebanana.com/tuts/20625)
+- [Add a Map: from CS 1.6 or Made from Scratch](https://gamebanana.com/tuts/20626)
+- [Weapon Skins and Replacing the Game's Files](https://gamebanana.com/tuts/20627)
 
 ## Examples to start from
 
 - [**Example mod**](example): the smallest one, a song for the lobby and its icon, with all its files here.
-- [**Five Reborn: Prison of the Dead**](../../releases/tag/prison-of-the-dead-v1.0): a **Counter-Strike 1.6 map brought to this
+- [**Five Reborn: Prison of the Dead**](https://gamebanana.com/mods/760334): a **Counter-Strike 1.6 map brought to this
   game**, with its models, sounds, sprites and textures, its picture, and a navigation mesh for the bots. Install it from the
   launcher's list and open its folder to see how it's laid out. [How to bring a map from 1.6](GUIDE.md#a-map-from-counter-strike-16).
-- [**Examples**](example-weapons/mod.json): a laser, a rocket launcher, a flamethrower, a rifle with a grenade launcher, special
+- [**Example Weapon Pack**](https://gamebanana.com/mods/760333) ([its mod.json](example-weapons/mod.json)): a laser, a rocket launcher, a flamethrower, a rifle with a grenade launcher, special
   grenades, a character, accessories and a pet, in one commented `mod.json`. It comes turned off: turn it on in your **Mods**
   window to try them.
 

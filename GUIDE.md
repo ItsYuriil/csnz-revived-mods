@@ -101,46 +101,34 @@ in the game, the launcher's Activity tab says which files it left out and why.
 **Mods**, your mod, **Share...** makes a `.csnzmod` file. Give the file a name with only letters, digits,
 dots and dashes, for example `my-mod.csnzmod`: the list doesn't take spaces in links.
 
-## 3. Put the file on GitHub
+## 3. Publish it on GameBanana
 
-The list only has links, so the file stays in your own account. You need a [GitHub account](https://github.com/signup)
-(it's free).
+The launcher's list comes from [our space on GameBanana](https://gamebanana.com/games/26744) (in v2.0.3 and newer). You need a
+GameBanana account (it's free).
 
-1. Make a [new repository](https://github.com/new). Any name works, for example `my-mod`. It has to be **Public**.
-   Tick **Add a README file**, because a repository with nothing in it can't have releases.
-2. On the repository's page, click **Releases**, then **Create a new release**.
-3. In **Choose a tag**, write `v1.0` and choose **Create new tag**.
-4. Drag your `.csnzmod` file to the box for files, and wait until it has finished uploading.
-5. Click **Publish release**.
-6. In the release, right-click your file and copy its link. It looks like this:
-   `https://github.com/you/my-mod/releases/download/v1.0/my-mod.csnzmod`
+1. Rename your file from `my-mod.csnzmod` to `my-mod.zip`. It's the same file: the launcher only installs `.zip` files from there.
+2. In the launcher, **Mods > Get more mods > Publish a mod...** opens [the form](https://gamebanana.com/mods/add?gameid=26744).
+3. Write a title, choose a category and describe it. In **Media**, add two screenshots or more taken in the game.
+4. Add your `.zip` in the files part. Credit everyone whose work is in it, and say if you used AI: the site's rules ask for both.
+5. Press **Submit**.
 
-## 4. Ask for it to be listed
+The launcher shows it once GameBanana has checked the file. Its category is the filter players find it by, and its tags work in
+the search box.
 
-[Fill in the form](../../issues/new?template=submit.yml). Only the link is needed (these are the [rules](RULES.md)):
-
-| Question | What to write |
-|---|---|
-| File link | the link from step 3 |
-| Tags | optional: choose the ones that fit, so players find your mod |
-| Description | optional: if it's empty, the one in your `mod.json` is used |
-
-The name and the version come from your `mod.json`. Tags like Maps, Weapons or Music are added by themselves.
-
-In a minute or two an answer says whether something has to be fixed. If so, edit your request and it's checked again. Then
-a person looks at it, and once it's approved, players see it in the launcher.
-
-**Don't replace the file afterwards.** The launcher only installs the exact file that was checked.
+If you enter someone's room without a mod they have on, the game offers to get it from here: one more reason to publish yours.
 
 ## A new version
 
-1. Raise `version` in `mod.json` and pack it again.
-2. Make a **new release** in your repository, for example `v1.1`.
-3. Send the form again with the new link. Keep the same name for the mod or for its file, so the list knows it's the same one.
+Raise `version` in `mod.json`, pack it again, and add the new file to the same page as an update. Players who have the mod get it the
+next time they open the launcher.
 
-Players who have the mod get the new version the next time they open the launcher.
+## Without GameBanana
+
+You can also keep the file in a release of a public GitHub repository of your own and [send its link](../../issues/new?template=submit.yml)
+(these are the [rules](RULES.md)). It's checked automatically, then a person looks at it, and it shows up in the same list. Don't
+replace the file afterwards: for a new version, make a new release and send the new link.
 
 ## Take it off the list
 
-[Report it](../../issues/new?template=report.yml) with your own account and choose "I'm its author and want it off the
-list".
+On GameBanana, withhold or delete your own page. For a link of this repository, [report it](../../issues/new?template=report.yml) with your
+own account and choose "I'm its author and want it off the list".

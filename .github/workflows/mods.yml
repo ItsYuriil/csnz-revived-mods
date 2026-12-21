@@ -7,7 +7,7 @@ on:
     types: [opened, edited, labeled]
   push:
     branches: [main]
-    paths: ["mods/**", "removed.json", "tools/**"]
+    paths: ["mods/**", "removed.json", "moved.json", "tools/**"]
 permissions: {}
 jobs:
   check:

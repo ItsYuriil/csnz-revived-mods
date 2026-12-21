@@ -74,5 +74,9 @@
    "updated": "2026-12-19"
   }
  ],
- "removed": []
+ "removed": [],
+ "moved": {
+  "examples": 760333,
+  "prison-of-the-dead": 760334
+ }
 }

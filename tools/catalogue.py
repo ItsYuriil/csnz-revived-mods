@@ -262,7 +262,10 @@ def index():
         assert link and re.fullmatch("[0-9a-f]{64}", e["sha256"]) and 0 < e["size"] <= MAX_FILE, f + ": a wrong link, sha256 or size"
         mods.append({k: e[k] for k in ("id", "name", "author", "version", "description", "url", "page", "size", "sha256", "holds", "tags", "updated") if k in e})
     mods.sort(key=lambda m: (m["updated"], m["id"]), reverse=True)
-    save("index.json", {"format": 1, "mods": mods, "removed": sorted(set(load("removed.json", [])) - {m["id"] for m in mods})})
+    # moved.json: the entries that have a page on GameBanana now, id -> its number there. The launcher (2.0.3 and newer) shows that one instead
+    moved = load("moved.json", {})
+    assert all(mod_id(k) and re.fullmatch("[1-9][0-9]{0,9}", str(v)) for k, v in moved.items()), "moved.json: a wrong id or number"
+    save("index.json", {"format": 1, "mods": mods, "removed": sorted(set(load("removed.json", [])) - {m["id"] for m in mods}), "moved": moved})
     return len(mods)
 
 
