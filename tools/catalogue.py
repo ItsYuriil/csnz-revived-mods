@@ -10,7 +10,7 @@ read, never run, and goes into the report inside code blocks.
 """
 import datetime, hashlib, io, json, os, re, sys, tempfile, urllib.request, zipfile
 
-ALLOWED = {".json", ".md", ".txt", ".bsp", ".nav", ".wad", ".mdl", ".spr", ".wav", ".mp3", ".tga", ".bmp", ".png", ".jpg", ".jpeg", ".map", ".rmf", ".jmf"}
+ALLOWED = {".json", ".md", ".txt", ".bsp", ".nav", ".wad", ".mdl", ".seq", ".spr", ".wav", ".mp3", ".tga", ".bmp", ".png", ".jpg", ".jpeg", ".map", ".rmf", ".jmf"}
 ROOTS = {"maps", "models", "sound", "sprites", "gfx", "overviews", "music"}
 MAX_FILE, MAX_OUT, MAX_FILES = 500 << 20, 2 << 30, 20000
 LINK = re.compile(r"https://github\.com/([A-Za-z0-9-]{1,39})/([A-Za-z0-9._-]{1,100})/releases/download/([A-Za-z0-9._+-]{1,100})/([A-Za-z0-9._+-]{1,150}\.(?:csnzmod|zip))")
